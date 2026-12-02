@@ -1,23 +1,155 @@
 <!DOCTYPE html>
+<!-- 1. Configura o idioma, a identificação da plataforma e os arquivos da página. -->
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore lojas de varejo, encontre produtos e veja onde estão no mapa.">
     <link rel="stylesheet" href="css/style.css">
-    <title>nome</title>
+    <link rel="icon" href="img/Logo.png" type="image/png">
+    <title>GuiaCart | Lojas e produtos</title>
 </head>
 
 <body>
-    <header id="inicio">
-        <h1>GuiaCart</h1>
-        <img src="icone" alt=""><img src="nome" alt="">
+    <!-- 2. Mantém a marca visível e oferece ações da sessão depois da entrada. -->
+    <header class="site-header">
+        <a class="brand" href="#inicio" aria-label="GuiaCart - início">
+            <img src="img/Logo.png" alt="">
+            <img src="img/Titulo.png" alt="GuiaCart">
+        </a>
+        <div class="account-area" id="account-area" hidden>
+            <span id="account-label"></span>
+            <button class="text-button" id="logout-button" type="button">Sair</button>
+        </div>
     </header>
-    <nav>
-        <a href="#inicio">inicio</a>
-    </nav>
-    <div class="container">
-    </div>
-</body>
 
+    <!-- 3. Contém a entrada, a lista de lojas, o mapa e o catálogo de produtos. -->
+    <main class="page-content" id="inicio">
+        <!-- 3.1. Recebe os dados básicos e revela os campos de loja para donos. -->
+        <section class="screen login-screen" id="login-screen">
+            <div class="login-copy">
+                <p class="eyebrow">VAREJO EM UM SÓ LUGAR</p>
+                <h1>Encontre sua próxima loja</h1>
+                <p>Entre para explorar lojas, localizar produtos ou organizar o espaço do seu próprio negócio.</p>
+            </div>
+
+            <form class="login-card" id="login-form">
+                <h2>Acessar o GuiaCart</h2>
+                <p class="form-intro">Informe seus dados para continuar.</p>
+
+                <div class="form-field">
+                    <label for="user-email">E-mail</label>
+                    <input id="user-email" name="email" type="email" autocomplete="email" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="user-password">Senha</label>
+                    <input id="user-password" name="password" type="password" autocomplete="current-password"
+                        minlength="8" required>
+                </div>
+
+                <label class="owner-choice" for="owner-check">
+                    <input id="owner-check" name="isOwner" type="checkbox">
+                    <span>Sou dono de uma loja</span>
+                </label>
+
+                <div class="owner-fields" id="owner-fields" hidden>
+                    <div class="form-field">
+                        <label for="store-name">Nome da loja</label>
+                        <input id="store-name" name="storeName" type="text" maxlength="70"
+                            autocomplete="organization" disabled>
+                    </div>
+                    <div class="form-field">
+                        <label for="store-address">Endereço da loja</label>
+                        <input id="store-address" name="storeAddress" type="text" maxlength="120"
+                            autocomplete="street-address" disabled>
+                    </div>
+                </div>
+
+                <p class="role-hint" id="role-hint">Sem marcar a opção de dono, você entra como cliente.</p>
+                <button class="primary-button full-width" type="submit">Continuar</button>
+                <p class="prototype-note">
+                    Protótipo local: não use uma senha real. A senha não é salva nem validada por um servidor.
+                </p>
+            </form>
+        </section>
+
+        <!-- 3.2. Lista as lojas e mostra a ação de construção somente ao dono. -->
+        <section class="screen directory-screen" id="stores-screen" hidden>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GUIACART</p>
+                    <h1>Lojas disponíveis</h1>
+                    <p>Escolha uma loja para explorar seus espaços e produtos.</p>
+                </div>
+            </div>
+            <div class="store-list" id="store-list"></div>
+            <p class="prototype-note directory-note">
+                As lojas e os mapas deste protótipo ficam salvos somente neste navegador.
+            </p>
+        </section>
+
+        <!-- 3.3. Apresenta o mapa e, abaixo dele, o catálogo com acesso à localização. -->
+        <section class="screen store-screen" id="store-screen" hidden>
+            <div class="store-heading">
+                <div>
+                    <button class="back-button" id="back-to-stores" type="button">← Todas as lojas</button>
+                    <p class="eyebrow">MAPA DA LOJA</p>
+                    <h1 id="current-store-name"></h1>
+                    <p id="current-store-address"></p>
+                </div>
+                <button class="primary-button" id="mode-toggle" type="button" aria-pressed="false" hidden>
+                    Construir loja
+                </button>
+            </div>
+
+            <section class="workspace" aria-label="Mapa e informações do espaço selecionado">
+                <div class="map-column">
+                    <div class="builder-toolbar" id="builder-toolbar" hidden>
+                        <p class="toolbar-instructions" id="placement-status">
+                            Escolha um espaço e clique em uma célula vazia para posicioná-lo.
+                        </p>
+                        <div class="toolbar-buttons">
+                            <button type="button" data-add-type="shelf">+ Estante</button>
+                            <button type="button" data-add-type="freezer">+ Freezer</button>
+                            <button type="button" data-add-type="checkout">+ Caixa</button>
+                        </div>
+                    </div>
+                    <div class="map-scroll">
+                        <div class="supermarket-map" id="supermarket-map"
+                            aria-label="Mapa interativo da loja"></div>
+                    </div>
+                    <p class="map-help" id="map-help">
+                        Selecione uma estante, um freezer ou um caixa para ver os detalhes.
+                    </p>
+                </div>
+
+                <aside class="details-panel" id="details-panel" aria-live="polite">
+                    <p class="empty-selection">Selecione um espaço no mapa para ver seus detalhes.</p>
+                </aside>
+            </section>
+
+            <section class="catalog-section" aria-labelledby="catalog-title">
+                <div class="catalog-heading">
+                    <div>
+                        <p class="eyebrow">ENCONTRE O QUE PROCURA</p>
+                        <h2 id="catalog-title">Produtos disponíveis</h2>
+                    </div>
+                    <button class="primary-button" id="highlight-product" type="button" disabled>
+                        Destacar local no mapa
+                    </button>
+                </div>
+                <p class="catalog-help" id="catalog-help">
+                    Selecione um produto e depois destaque o local para encontrá-lo no mapa.
+                </p>
+                <div class="product-catalog" id="product-catalog"></div>
+            </section>
+        </section>
+    </main>
+
+    <!-- 4. Inicia os comportamentos depois que a estrutura HTML foi carregada. -->
+    <script src="JavaScript/Javascript.js" defer></script>
+</body>
 </html>
+<!-- Fim do código 1. -->

@@ -1,34 +1,774 @@
-body{
-    background-color: #fff;
+/* 1. Define as cores e as regras básicas compartilhadas por todas as telas. */
+:root {
+    color-scheme: light;
+    --green: #acd049;
+    --green-dark: #4d6820;
+    --coral: #ec7457;
+    --teal: #50c1bf;
+    --ink: #20302d;
+    --muted: #64716e;
+    --surface: #ffffff;
+    --page: #f3f7ef;
+    --line: #dce5d8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
     font-family: Arial, sans-serif;
-    align-content: center;
-    display: grid;
 }
-header{
-    padding: 10px;
-    width: auto;
-    background-color: #acd049;
-    border-radius: 15px;
-    border:2px solid #ec7457;
-    text-align: center;
+
+button,
+input {
+    font: inherit;
 }
-nav{
-    background-color: #50c1bf;
-    padding: 10px;
-    border-radius: 15px;
-    border:2px solid #6c8c8b;
-    text-align: center;
+
+button {
+    cursor: pointer;
 }
-nav a{
-    color: #000;
-    text-decoration: none;
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
 }
-.container{
- width: auto;
-    padding: 30px;
-    background-color: #acd049;
-    border-radius: 15px;
+
+/* 2. Organiza a marca e as informações de quem está usando a plataforma. */
+.site-header {
+    display: flex;
+    min-height: 72px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px clamp(18px, 5vw, 64px);
+    background: var(--green);
+    border-bottom: 3px solid var(--coral);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.brand img:first-child {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.brand img:last-child {
+    width: min(230px, 38vw);
+    max-height: 48px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.account-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--green-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.text-button,
+.back-button {
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.text-button:hover,
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* 3. Define a largura das telas e a tipografia de títulos e instruções. */
+.page-content {
+    width: min(1440px, 100%);
     margin: 0 auto;
-    border:2px solid #ec7457;
-    
+    padding: 32px clamp(16px, 4vw, 48px) 48px;
 }
+
+.screen h1 {
+    margin: 5px 0 8px;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+}
+
+.screen p {
+    line-height: 1.5;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--green-dark);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.login-copy > p:last-child,
+.section-heading > div > p:last-child,
+.store-heading > div > p:last-child,
+.catalog-help {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* 4. Apresenta a tela de entrada e os campos extras condicionais para donos. */
+.login-screen {
+    display: grid;
+    min-height: min(680px, calc(100vh - 130px));
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
+    align-items: center;
+    gap: clamp(30px, 7vw, 96px);
+}
+
+.login-copy h1 {
+    max-width: 560px;
+    margin-top: 12px;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.08;
+}
+
+.login-copy > p:last-child {
+    max-width: 520px;
+    font-size: 1.08rem;
+}
+
+.login-card {
+    display: grid;
+    gap: 16px;
+    padding: clamp(22px, 4vw, 34px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 14px 40px rgba(32, 48, 45, 0.08);
+}
+
+.login-card h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.form-intro {
+    margin: -10px 0 0;
+    color: var(--muted);
+}
+
+.form-field {
+    display: grid;
+    gap: 7px;
+}
+
+.form-field label {
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.form-field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #bdc9c4;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+}
+
+.form-field input:focus {
+    border-color: var(--teal);
+    outline: 2px solid rgba(80, 193, 191, 0.25);
+}
+
+.owner-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.owner-choice input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--green-dark);
+}
+
+.owner-fields {
+    display: grid;
+    gap: 14px;
+    padding-top: 2px;
+}
+
+.role-hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+.prototype-note {
+    margin: 0;
+    color: #715335;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.primary-button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--green-dark);
+    color: #fff;
+    font-weight: 700;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: #394f17;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* 5. Organiza a lista de lojas disponíveis e as ações de cada perfil. */
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.store-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+}
+
+.store-card {
+    display: grid;
+    gap: 11px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 7px 22px rgba(32, 48, 45, 0.05);
+}
+
+.store-card h2 {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 1.2rem;
+}
+
+.store-card p {
+    margin: 0;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.store-card .store-owner-label {
+    color: var(--green-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.store-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.secondary-button {
+    min-height: 40px;
+    padding: 9px 13px;
+    border: 1px solid var(--green-dark);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--green-dark);
+    font-weight: 700;
+}
+
+.secondary-button:hover {
+    background: #f2f8e6;
+}
+
+.directory-note {
+    margin-top: 20px;
+}
+
+/* 6. Mostra o nome da loja, o retorno à lista e a entrada na construção. */
+.store-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.store-heading .back-button {
+    display: block;
+    margin: 0 0 16px -10px;
+}
+
+.store-heading h1 {
+    overflow-wrap: anywhere;
+}
+
+.store-heading .primary-button {
+    flex: 0 0 auto;
+}
+
+body.is-building #mode-toggle {
+    background: var(--coral);
+}
+
+/* 7. Coloca o mapa ao lado do painel de informações do espaço selecionado. */
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(260px, 0.85fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.map-column,
+.details-panel,
+.catalog-section {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgba(32, 48, 45, 0.06);
+}
+
+.builder-toolbar {
+    margin-bottom: 14px;
+    padding: 14px;
+    border: 1px solid #d5e5b3;
+    border-radius: 12px;
+    background: #f5fae9;
+}
+
+.toolbar-instructions {
+    margin: 0 0 10px;
+    color: var(--green-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.toolbar-buttons,
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.toolbar-buttons button,
+.danger-button,
+.save-name-button,
+.add-product-button {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.toolbar-buttons button:hover {
+    border-color: var(--teal);
+    background: #effafa;
+}
+
+.toolbar-buttons button.is-active {
+    border-color: var(--green-dark);
+    background: var(--green);
+}
+
+/* 8. Desenha a planta como uma grade e diferencia os tipos de espaço. */
+.map-scroll {
+    overflow: auto;
+    border: 2px solid #b8c5b0;
+    border-radius: 12px;
+    background: #e8eee1;
+}
+
+.supermarket-map {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(52px, 1fr));
+    grid-template-rows: repeat(8, 68px);
+    min-width: 700px;
+    padding: 8px;
+    gap: 5px;
+    background-color: #e8eee1;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+.map-cell {
+    display: grid;
+    min-width: 0;
+    place-items: center;
+    border: 1px dashed rgba(100, 113, 110, 0.28);
+    border-radius: 8px;
+}
+
+.is-building .map-cell:not(.is-occupied) {
+    cursor: crosshair;
+}
+
+.map-object {
+    display: flex;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    min-height: 48px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    overflow: hidden;
+    padding: 4px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.map-object:hover,
+.map-object:focus-visible {
+    border-color: var(--ink);
+}
+
+.map-object .object-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.map-object.type-shelf {
+    background: #c9e78c;
+}
+
+.map-object.type-freezer {
+    background: #a9e3e3;
+}
+
+.map-object.type-checkout {
+    background: #ffd2b8;
+}
+
+.map-object.is-selected {
+    outline: 3px solid var(--ink);
+    outline-offset: -5px;
+}
+
+.map-object.is-highlighted {
+    border-color: #fff;
+    outline: 4px solid #ec7457;
+    outline-offset: -6px;
+    background: #f3a448;
+    color: #17211e;
+    box-shadow: 0 0 0 5px rgba(236, 116, 87, 0.3);
+    animation: location-pulse 1.1s ease-in-out 2;
+}
+
+@keyframes location-pulse {
+    50% {
+        filter: brightness(1.18);
+        transform: scale(0.94);
+    }
+}
+
+.map-help {
+    margin: 12px 2px 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+/* 9. Formata o painel de detalhes e os campos usados pelo dono da loja. */
+.details-panel h2 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    overflow-wrap: anywhere;
+}
+
+.details-panel h3 {
+    margin: 22px 0 10px;
+    font-size: 1rem;
+}
+
+.empty-selection,
+.item-category,
+.product-empty {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.name-editor,
+.product-form {
+    display: grid;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.name-editor label,
+.product-form label {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.name-editor input,
+.product-form input {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 10px;
+    border: 1px solid #bdc9c4;
+    border-radius: 8px;
+}
+
+.name-editor input:focus,
+.product-form input:focus {
+    border-color: var(--teal);
+    outline: 2px solid rgba(80, 193, 191, 0.25);
+}
+
+.save-name-button,
+.add-product-button {
+    border-color: var(--green-dark);
+    background: var(--green-dark);
+    color: #fff;
+}
+
+.product-form {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.product-form .form-field:first-child,
+.product-form .add-product-button {
+    grid-column: 1 / -1;
+}
+
+.danger-button {
+    border-color: #edc3bc;
+    color: #8a3025;
+}
+
+.danger-button:hover {
+    background: #fff2ef;
+}
+
+.detail-product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fbfcfa;
+}
+
+.detail-product-info {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.detail-product-info strong,
+.detail-product-info span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.detail-product-info span {
+    color: var(--muted);
+    font-size: 0.83rem;
+}
+
+.detail-product-info .stock-status {
+    color: var(--green-dark);
+    font-weight: 700;
+}
+
+.detail-product-info .stock-status.is-empty {
+    color: #b33b2a;
+}
+
+.remove-product-button {
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fff;
+    color: #8a3025;
+    font-size: 0.78rem;
+}
+
+/* 10. Posiciona o catálogo abaixo do mapa e destaca o produto selecionado. */
+.catalog-section {
+    margin-top: 20px;
+}
+
+.catalog-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.catalog-heading h2 {
+    margin: 5px 0 0;
+    font-size: 1.5rem;
+}
+
+.catalog-help {
+    margin: 8px 0 14px;
+    font-size: 0.9rem;
+}
+
+.product-catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+    gap: 10px;
+}
+
+.catalog-product {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fbfcfa;
+    color: var(--ink);
+    text-align: left;
+}
+
+.catalog-product:hover,
+.catalog-product.is-selected {
+    border-color: var(--green-dark);
+    background: #f3f8e8;
+}
+
+.catalog-product-mark {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 9px;
+    background: #edf5d9;
+    color: var(--green-dark);
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.catalog-product-info {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.catalog-product-info strong,
+.catalog-product-info span {
+    overflow-wrap: anywhere;
+}
+
+.catalog-product-info span {
+    color: var(--muted);
+    font-size: 0.83rem;
+}
+
+.catalog-product-info .stock-status {
+    color: var(--green-dark);
+    font-weight: 700;
+}
+
+.catalog-product-info .stock-status.is-empty {
+    color: #b33b2a;
+}
+
+.product-location {
+    color: var(--green-dark) !important;
+    font-weight: 700;
+}
+
+/* 11. Reorganiza os painéis para tablets e celulares. */
+@media (max-width: 900px) {
+    .login-screen {
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+        gap: 28px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header {
+        min-height: 64px;
+        padding: 8px 16px;
+    }
+
+    .brand img:first-child {
+        width: 40px;
+        height: 40px;
+    }
+
+    .account-area {
+        gap: 4px;
+        font-size: 0.78rem;
+    }
+
+    .login-screen {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .login-copy h1 {
+        font-size: 2.25rem;
+    }
+
+    .store-heading,
+    .catalog-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .store-heading > .primary-button,
+    .catalog-heading > .primary-button {
+        width: 100%;
+    }
+
+    .map-column,
+    .details-panel,
+    .catalog-section {
+        padding: 13px;
+    }
+}
+/* Fim do código 2. */
